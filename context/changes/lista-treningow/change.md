@@ -1,7 +1,7 @@
 ---
 change_id: lista-treningow
 title: Ania widzi listę swoich treningów z datą, rodzajem i liczbą minut
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -68,3 +68,12 @@ archived_at: null
 - czas: 2026-12-11 16:03 · krok: implement · powód: odmowa uprawnień: Bash: sed -i 's/^status: implementing/status: implemented/' context/changes/lista-treningow/change.md; git add context/changes/lista-treningow/plan.md context/changes/lista-treningow/change.md context/changes/lista-treningow/runs/2026-12-11-160500-goal-implement.md · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
 - czas: 2026-12-11 16:03 · krok: impl-review · powód: sprawdzenie na żywo nie przeszło (commit 3ff641a): krok 1 (sprawdzenie strona): pole wynik to 'nie przeszło', a nie 'przeszło'; powód: brak odpowiedzi: fetch failed; wyjście polecenia w logu .autopilot-local/lista-treningow/20261211-160310-impl-review.log. Poprawka kodu aplikacji idzie na gałąź lis… · zrobiono: samonaprawa: Fałszywe założenie: starter narzedzia/na_zywo.js zakładał, że pod NA_ZYWO_ADRES (127.0.0.1:PORT przed publikacją) ktoś już nasłuchuje, a strona nie miała lokalnego serwera ani startu instancji. Co jeszcze je łamie: każde sprawdzenie z PORT (przed publikacją i na gałęzi głównej) padałoby tak samo, bo CLAUDE.md w „Uruchomienie lokalne” miało tylko node --test. Poprawka: dodałem src/lokalnie.js (ten sam Worker pod serwerem Node, HOST i PORT), start instancji w starterze tylko przy ustawionym PORT oraz test serwera dla / i /zdrowie; ocena wyniku i sprzątanie bez zmian, po publikacji i bez PORT starter niczego nie startuje. · skutek: krok idzie od nowa
 - czas: 2026-12-11 16:05 · krok: impl-review · powód: brak nowego raportu impl-review*.md w context/changes/lista-treningow/reviews/ (najwyższy numer przed krokiem: 0, po kroku: 0) · zrobiono: samonaprawa: dopisałem PC1 w ## Plan Changes planu dla trzech plików poprawki sprawdzenia na żywo, bo przegląd zatrzymał się na regule 6 · skutek: krok idzie od nowa
+
+## Decyzje triage
+
+### context/changes/lista-treningow/reviews/impl-review.md
+
+- F1 — Poprawka samonaprawy ma test tylko dla serwera, nie dla startera, który padł (WARNING, test/strona.test.js:26-39): AUTO-FIX (normalne używanie): poprawka samonaprawy zmieniła ścieżkę startu instancji w starterze, którą idzie kryterium C2 przy każdym sprawdzeniu na żywo, a ta ścieżka (czytanie `PORT`, start instancji, brak startu bez `PORT`) nie ma testu, który bez poprawki pada, więc reguła samonaprawy nie jest spełniona. · commit 71ffbd5
+- F2 — Plan nadal mówi, że C2 nie wymaga zmian w kodzie (OBSERVATION, plan.md:5): AUTO-SKIP (styl): to tylko opis w Overview i w Decyzjach planu, a odejście od planu jest już zapisane w PC1 zgodnie z regułą append-only.
+- F3 — Starter sprawdzenia na żywo: ścieżka względna i sprzątanie po sygnale (OBSERVATION, narzedzia/na_zywo.js:10): AUTO-SKIP (przypadek szczególny): uruchomienie startera spoza korzenia projektu, zabicie go sygnałem i zajęty port to przypadki wymyślone, bo `CLAUDE.md` i C2 każą uruchamiać `node narzedzia/na_zywo.js` z korzenia, a w „Chroni przed” nie ma takiego ataku.
+- F4 — Lokalny serwer: wyjątek w handlerze kończy proces (OBSERVATION, src/lokalnie.js:7-11): AUTO-SKIP (przypadek szczególny): żądanie z adresem takim jak `//`, które wywala lokalny serwer, nie zdarza się przy normalnym używaniu (serwer słucha na 127.0.0.1 i służy tylko do uruchomienia lokalnego i sprawdzenia na żywo), nie daje agentowi ani obcemu żadnych nowych uprawnień i nie jest atakiem z „Chroni przed”.
