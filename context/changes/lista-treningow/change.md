@@ -62,3 +62,7 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) bez nowego testu, tylko sprawdzenie na żywo — nie daje dowodu przed scaleniem; (b) test przez przeglądarkę — niepotrzebny, bo PRD wskazuje test bez przeglądarki
 - Najbliżej konfliktu: niska złożoność — kawałek nie dodaje żadnego mechanizmu, tylko test.
 - Niezależny przegląd: brak konfliktów; usunięte po notkach „bez tego”: sprawdzanie nagłówka typu, zapis wyniku w opisie weryfikatora, wiersz tabeli o dopisywaniu i punkt o zdejmowaniu ochrony
+
+## Zatrzymania autopilota
+
+- czas: 2026-12-11 16:03 · krok: implement · powód: odmowa uprawnień: Bash: sed -i 's/^status: implementing/status: implemented/' context/changes/lista-treningow/change.md; git add context/changes/lista-treningow/plan.md context/changes/lista-treningow/change.md context/changes/lista-treningow/runs/2026-12-11-160500-goal-implement.md · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
