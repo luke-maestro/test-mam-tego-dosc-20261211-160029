@@ -1,10 +1,10 @@
 ---
 change_id: lista-treningow
 title: Ania widzi listę swoich treningów z datą, rodzajem i liczbą minut
-status: impl_reviewed
+status: archived
 created: 2026-12-11
 updated: 2026-12-11
-archived_at: null
+archived_at: 2026-12-11T16:09:36Z
 ---
 
 ## Notes
