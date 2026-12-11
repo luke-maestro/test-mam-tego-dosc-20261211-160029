@@ -46,6 +46,11 @@ Zmienia układ: nie
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 1)**: Samonaprawa po porażce sprawdzenia na żywo: lokalny serwer strony i start instancji w starterze.
+  - **Why**: sprawdzenie przed publikacją idzie na 127.0.0.1:PORT, a starter nie uruchamiał strony, więc nikt nie nasłuchiwał („fetch failed”).
+  - **Criteria**: C1, C2
+  - **Files**: `src/lokalnie.js`, `narzedzia/na_zywo.js`, `CLAUDE.md`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
