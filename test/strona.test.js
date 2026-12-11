@@ -8,6 +8,15 @@ test("strona pokazuje każdy trening", () => {
   assert.match(html, /2026-12-10 · rower · 55 min/);
 });
 
+test("strona na / pokazuje listę treningów", async () => {
+  const odpowiedz = await worker.fetch(new Request("https://przyklad.invalid/"));
+  assert.equal(odpowiedz.status, 200);
+  const tekst = await odpowiedz.text();
+  for (const t of TRENINGI) {
+    assert.ok(tekst.includes(`${t.data} · ${t.rodzaj} · ${t.minuty} min`));
+  }
+});
+
 test("punkt zdrowia odpowiada ok", async () => {
   const odpowiedz = await worker.fetch(new Request("https://przyklad.invalid/zdrowie"));
   assert.equal(odpowiedz.status, 200);
