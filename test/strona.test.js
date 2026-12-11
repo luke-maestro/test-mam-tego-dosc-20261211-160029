@@ -22,3 +22,18 @@ test("punkt zdrowia odpowiada ok", async () => {
   assert.equal(odpowiedz.status, 200);
   assert.equal(await odpowiedz.text(), "ok");
 });
+
+test("lokalny serwer odpowiada listą na /", async () => {
+  const { serwer } = await import("../src/lokalnie.js");
+  const s = serwer();
+  await new Promise((r) => s.listen(0, "127.0.0.1", r));
+  try {
+    const odpowiedz = await fetch(`http://127.0.0.1:${s.address().port}/`);
+    assert.equal(odpowiedz.status, 200);
+    assert.match(await odpowiedz.text(), /2026-12-10 · rower · 55 min/);
+    const zdrowie = await fetch(`http://127.0.0.1:${s.address().port}/zdrowie`);
+    assert.equal(await zdrowie.text(), "ok");
+  } finally {
+    s.close();
+  }
+});

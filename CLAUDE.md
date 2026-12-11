@@ -17,9 +17,9 @@ Strona z listą treningów Ani w jednym Workerze (`src/index.js`). Wysłanie na 
 
 ## Uruchomienie lokalne
 
-`node --test`
+`node src/lokalnie.js`
 
-Strona nie ma usług lokalnych; wersję pod adresem sprawdza robot.
+Strona nie ma usług lokalnych; polecenie słucha na HOST (domyślnie 127.0.0.1) i PORT (domyślnie 8787). Wersję pod adresem sprawdza robot.
 
 ## Dostępy
 
