@@ -66,3 +66,4 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-11 16:03 · krok: implement · powód: odmowa uprawnień: Bash: sed -i 's/^status: implementing/status: implemented/' context/changes/lista-treningow/change.md; git add context/changes/lista-treningow/plan.md context/changes/lista-treningow/change.md context/changes/lista-treningow/runs/2026-12-11-160500-goal-implement.md · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+- czas: 2026-12-11 16:03 · krok: impl-review · powód: sprawdzenie na żywo nie przeszło (commit 3ff641a): krok 1 (sprawdzenie strona): pole wynik to 'nie przeszło', a nie 'przeszło'; powód: brak odpowiedzi: fetch failed; wyjście polecenia w logu .autopilot-local/lista-treningow/20261211-160310-impl-review.log. Poprawka kodu aplikacji idzie na gałąź lis… · zrobiono: — · skutek: —
