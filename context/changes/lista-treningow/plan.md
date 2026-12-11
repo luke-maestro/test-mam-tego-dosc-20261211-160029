@@ -54,5 +54,5 @@ Zmienia układ: nie
 
 #### Automated
 
-- [x] 1.1 Test Workera dla `/` sprawdza status 200 i listę treningów
-- [x] 1.2 Pełny zestaw testów przechodzi
+- [x] 1.1 Test Workera dla `/` sprawdza status 200 i listę treningów — 08b17ef
+- [x] 1.2 Pełny zestaw testów przechodzi — 08b17ef
